@@ -2,9 +2,9 @@
 
 All figures are from the gold layer: 1,008,726 validated rides, Citi Bike Jersey City, Dec 2024 to Nov 2025, joined to 8,760 hours of Open-Meteo weather.
 
-## 1. 60-second opening
+## 1. Opening
 
-Say this while the full dashboard is on screen. Point at each KPI card as you name it.
+Pointing at each KPI card as you name it.
 
 > "Our operations team decides every day how many bikes to put out and how many people to schedule. This dashboard turns one year of rides, about **one million**, into a planning rule.
 >
