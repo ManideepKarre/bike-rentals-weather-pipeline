@@ -5,7 +5,13 @@ We measure rentals by hour, weekday, season, temperature and rain, using one yea
 
 **Decision enabled:** plan staff and bikes from the weather forecast. Wet hours have 20% fewer rides per hour, freezing hours about 3.5x fewer than hot hours, and demand peaks at 08:00 and 17:00 to 18:00.
 
+## Dashboard
+
+![Power BI dashboard](docs/dashboard.png)
+
 ## Architecture
+
+![Architecture diagram](docs/architecture.png)
 
 ```
 Citi Bike CSV ──► Cloud SQL (PostgreSQL) ─┐
@@ -62,6 +68,7 @@ Tools: Python, DuckDB (httpfs, postgres and JSON extensions), pymongo, requests,
 ## Repository structure
 
 ```
+├── test_gcs.py           # connectivity check: DuckDB write/read to Google Cloud Storage
 ├── load_postgres.py       # source 1: trip CSVs -> Cloud SQL
 ├── load_mongo.py          # source 2: Open-Meteo API -> MongoDB Atlas
 ├── ingest_bronze.py       # bronze: raw copy of both sources -> GCS
@@ -69,7 +76,8 @@ Tools: Python, DuckDB (httpfs, postgres and JSON extensions), pymongo, requests,
 ├── build_gold.py          # gold: star schema -> GCS + Cloud SQL
 ├── bike_dashboard.pbix    # Power BI dashboard
 ├── requirements.txt
-└── setenv.example.bat     # template for credentials (real setenv.bat is git-ignored)
+├── setenv.example.bat     # template for credentials (real setenv.bat is git-ignored)
+└── docs/                  # dashboard screenshot and architecture diagram
 ```
 
 ## How to run
