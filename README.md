@@ -76,8 +76,9 @@ Tools: Python, DuckDB (httpfs, postgres and JSON extensions), pymongo, requests,
 ├── build_gold.py          # gold: star schema -> GCS + Cloud SQL
 ├── bike_dashboard.pbix    # Power BI dashboard
 ├── requirements.txt
+├── bike_theme.json        # Power BI colour theme (View → Themes → Browse for themes)
 ├── setenv.example.bat     # template for credentials (real setenv.bat is git-ignored)
-└── docs/                  # dashboard screenshot and architecture diagram
+└── docs/                  # dashboard + architecture images, presentation guide, dashboard walkthrough
 ```
 
 ## How to run
