@@ -1,0 +1,6 @@
+setenv.bat
+.env
+data/
+*.csv
+*.zip
+__pycache__/
