@@ -59,10 +59,25 @@ Tools: Python, DuckDB (httpfs, postgres and JSON extensions), pymongo, requests,
 
 **Limits:** rain and cold cluster in winter, so season is a confounder (next step: compare the same hour and month, or fit a regression). For the demo, Power BI connects without SSL from an allow-listed IP; in production use the Cloud SQL Auth Proxy.
 
+## Repository structure
+
+```
+├── load_postgres.py       # source 1: trip CSVs -> Cloud SQL
+├── load_mongo.py          # source 2: Open-Meteo API -> MongoDB Atlas
+├── ingest_bronze.py       # bronze: raw copy of both sources -> GCS
+├── transform_silver.py    # silver: quality rules, quarantine, report
+├── build_gold.py          # gold: star schema -> GCS + Cloud SQL
+├── bike_dashboard.pbix    # Power BI dashboard
+├── requirements.txt
+└── setenv.example.bat     # template for credentials (real setenv.bat is git-ignored)
+```
+
 ## How to run
 
-1. `python -m pip install duckdb pymongo requests pandas`
-2. Set environment variables: `GCS_KEY_ID`, `GCS_SECRET`, `PG_HOST`, `PG_PASSWORD`, `MONGO_URI` (never commit them).
-3. Run the scripts in the order above.
+1. `python -m pip install -r requirements.txt`
+2. Copy `setenv.example.bat` to `setenv.bat`, fill in `GCS_KEY_ID`, `GCS_SECRET`, `PG_HOST`, `PG_PASSWORD`, `MONGO_URI`, and run `setenv` in Command Prompt. Credentials live only in environment variables, never in code.
+3. Download the Citi Bike Jersey City monthly files (Dec 2024 to Nov 2025) into `data/trips/`.
+4. Run in order: `python load_postgres.py`, `python load_mongo.py`, `python ingest_bronze.py`, `python transform_silver.py`, `python build_gold.py`.
+5. Open `bike_dashboard.pbix` in Power BI Desktop and refresh (Cloud SQL must allow your IP).
 
 Data: [Citi Bike trip data](https://citibikenyc.com/system-data) · [Open-Meteo historical weather API](https://open-meteo.com/).
